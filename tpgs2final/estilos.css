@@ -1,0 +1,139 @@
+/* ====================================================
+   ESTUDIO JURÍDICO MyC – NUEVO DISEÑO
+   Paleta más profesional y consistente
+   ==================================================== */
+
+    :root {
+    --primario: #4074af;           /* azul claro principal */
+    --primario-hover: #2d6399;     /* azul más intenso para hover */
+    --fondo1: #c1cbda9a;             /* azul muy suave del degradado */
+    --fondo2: #265891;             /* segundo color del degradado */
+    --texto: #1a1a1a;
+    --blanco: #ffffff;
+    --sombra: rgba(0,0,0,0.18);
+}
+
+/* ------------------ GENERAL ------------------ */
+
+body {
+    background-color: var(--fondo1);
+    color: var(--texto);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--primario);
+}
+
+/* ------------------ NAVBAR ------------------ */
+
+.navbar.bg-primary {
+    background-color: var(--primario) !important;
+}
+
+/* ------------------ BOTONES ------------------ */
+
+.btn-primary {
+    background-color: var(--primario);
+    border-color: var(--primario);
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primario-hover);
+    border-color: var(--primario-hover);
+}
+
+.btn-accion {
+    margin-right: 5px;
+    padding: 6px 10px;
+}
+
+/* ------------------ TARJETAS / DASHBOARD ------------------ */
+/* 🔵 BOTONES NUEVOS DEL DASHBOARD – FULL REDISEÑO */
+
+.card-dashboard {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+
+    border: 2px solid rgba(74,144,226,0.35);
+    border-radius: 14px;
+
+    padding: 1.2rem 1.4rem;
+    text-decoration: none;
+    color: #1a1a1a;
+
+    font-weight: 600;
+    font-size: 1.1rem;
+
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+
+    transition: 0.25s ease;
+}
+
+.card-dashboard:hover {
+    background: rgba(255,255,255,0.55);
+    border-color: rgba(74,144,226,0.9);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.20);
+}
+
+/* ICONO A LA IZQUIERDA */
+.card-icon {
+    font-size: 2.4rem;
+    color: #4A90E2 !important;
+    margin: 0;
+}
+
+/* TEXTOS */
+.card-dashboard h4 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #1a1a1a;
+}
+
+.card-dashboard p {
+    margin: 0;
+    font-size: 0.90rem;
+    opacity: 0.7;
+}
+
+/* ------------------ TABLAS ------------------ */
+
+.table thead.table-dark th {
+    background-color: var(--primario);
+    border-color: var(--primario);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(2, 138, 126, 0.08);
+}
+
+/* ------------------ MODALES ------------------ */
+
+.modal-content {
+    border-radius: 14px;
+    box-shadow: 0 8px 20px var(--sombra);
+}
+
+.modal-header {
+    background-color: var(--primario);
+    color: var(--blanco);
+}
+
+/* ------------------ FORM ------------------ */
+
+.form-control:focus {
+    border-color: var(--primario);
+    box-shadow: 0 0 0 0.2rem rgba(2, 138, 126, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+}

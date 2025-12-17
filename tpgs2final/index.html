@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Jurídico MyC</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fuente -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+
+    <!-- Estilo global -->
+    <style>
+        :root {
+            --primario: #4074af;
+            --primario-hover: #2d6399;
+            --fondo1: #c1cbda9a;
+            --fondo2: #265891;
+            --texto: #1a1a1a;
+            --blanco: #ffffff;
+            --sombra: rgba(0,0,0,0.18);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--fondo1), var(--fondo2));
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HERO ORIGINAL RESTAURADO */
+        .hero {
+            text-align: center;
+            padding: 3.5rem 1rem 2rem 1rem;
+            color: var(--blanco);
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            margin-top: 0.3rem;
+            font-size: 1.2rem;
+        }
+
+        /* BOTÓN DE SALIR REUBICADO */
+        .salida-container {
+            text-align: center;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-salir {
+            background-color: var(--primario);
+            color: var(--blanco);
+            font-weight: bold;
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: none;
+        }
+        .btn-salir:hover {
+            background-color: var(--primario-hover);
+        }
+
+        /* TARJETAS */
+        .menu-grid {
+            margin-top: 1rem;
+        }
+
+        .card-dashboard {
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            text-align: left;
+            padding: 1.8rem;
+            box-shadow: 0 8px 22px var(--sombra);
+            color: var(--texto);
+            text-decoration: none;
+            transition: 0.25s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-dashboard:hover {
+            transform: scale(1.03);
+            background: rgba(255,255,255,0.42);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--primario);
+        }
+
+        .card-text h4 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .card-text p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: var(--blanco);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO ORIGINAL -->
+    <div class="hero">
+        <h1>Estudio Jurídico MyC</h1>
+        <p>Sistema de Gestión</p>
+    </div>
+
+    <!-- BOTÓN DE SALIR ABAJO DEL TÍTULO -->
+    <div class="salida-container">
+        <button class="btn-salir" onclick="logout()">
+            Salir <i class="fas fa-right-from-bracket"></i>
+        </button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="container menu-grid pb-5">
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-5">
+                <a href="vistas/clientes.html" class="card-dashboard">
+                    <div class="card-text">
+                        <h4>Clientes</h4>
+                        <p>Gestión de clientes</p>
+                    </div>
+                    <i class="fas fa-address-book card-icon"></i>
+                </a>
+            </div>
+
+            <div class="col-md-5">
+                <a href="vistas/expedientes.html" class="card-dashboard">
+                    <div class="card-text">
+                        <h4>Expedientes</h4>
+                        <p>Administración de expedientes</p>
+                    </div>
+                    <i class="fas fa-file-circle-check card-icon"></i>
+                </a>
+            </div>
+
+            <div class="col-md-5 solo-admin">
+                <a href="vistas/juzgados.html" class="card-dashboard">
+                    <div class="card-text">
+                        <h4>Juzgados</h4>
+                        <p>Gestión judicial</p>
+                    </div>
+                    <i class="fas fa-scale-balanced card-icon"></i>
+                </a>
+            </div>
+
+            <div class="col-md-5 solo-admin">
+                <a href="vistas/usuarios.html" class="card-dashboard">
+                    <div class="card-text">
+                        <h4>Usuarios</h4>
+                        <p>Administración del sistema</p>
+                    </div>
+                    <i class="fas fa-user-gear card-icon"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; Estudio Jurídico MyC - ISCA 4014 - 2025
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="controladores/auth-guard.js"></script>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("usuario");
+            location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>

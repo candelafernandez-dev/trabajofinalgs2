@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Expedientes - Estudio MyC</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fuente -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+
+    <!-- ESTILOS REDISEÑADOS -->
+    <style>
+        :root {
+            --primario: #4074af;
+            --primario-hover: #2d6399;
+            --fondo1: #c1cbda9a;
+            --fondo2: #265891;
+            --blanco: #ffffff;
+            --texto: #1a1a1a;
+            --sombra: rgba(0,0,0,0.20);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--fondo1), var(--fondo2));
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+        }
+
+        /* NAVBAR GLASS */
+        .navbar {
+            background: rgba(255,255,255,0.25) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .nav-link.active {
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        /* PANEL GLASS */
+        .container-panel {
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 22px var(--sombra);
+        }
+
+        h1 {
+            font-weight: 700;
+            color: var(--texto);
+        }
+
+        /* BOTÓN PRINCIPAL */
+        #btnNuevoExpediente {
+            background: var(--primario);
+            border: none;
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-weight: 600;
+        }
+
+        #btnNuevoExpediente:hover {
+            background: var(--primario-hover);
+        }
+
+        /* TABLA GLASS */
+        table {
+            background: rgba(255,255,255,0.60);
+            backdrop-filter: blur(10px);
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+
+        thead {
+            background: var(--primario) !important;
+            color: white;
+        }
+
+        tbody tr:hover {
+            background: rgba(74,144,226,0.20) !important;
+        }
+
+        /* BOTONES EN TABLA */
+        .btn-op {
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-editar {
+            border: 2px solid var(--primario);
+            color: var(--primario);
+        }
+        .btn-editar:hover {
+            background: var(--primario);
+            color: white;
+        }
+
+        .btn-eliminar {
+            border: 2px solid #d9534f;
+            color: #d9534f;
+        }
+        .btn-eliminar:hover {
+            background: #d9534f;
+            color: white;
+        }
+
+        /* MODAL GLASS */
+        .modal-content {
+            background: rgba(255,255,255,0.80);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            box-shadow: 0 12px 28px var(--sombra);
+        }
+
+        .modal-header {
+            background: var(--primario);
+            color: white;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+        .modal-footer .btn-primary {
+            background: var(--primario);
+            border: none;
+            border-radius: 10px;
+        }
+
+        .modal-footer .btn-primary:hover {
+            background: var(--primario-hover);
+        }
+
+        .modal-footer .btn-secondary {
+            border-radius: 10px;
+        }
+
+        /* TARJETAS DEL MODAL PARTES */
+        .card {
+            background: rgba(255,255,255,0.60) !important;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* TABLA PARTES */
+        #modalPartes table {
+            background: rgba(255,255,255,0.60);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html">Estudio MyC</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-3">
+                    <li class="nav-item"><a class="nav-link" href="clientes.html">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="expedientes.html">Expedientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="juzgados.html">Juzgados</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PANEL -->
+    <div class="container container-panel">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Gestión de Expedientes</h1>
+
+            <button id="btnNuevoExpediente" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i> Nuevo Expediente
+            </button>
+        </div>
+
+        <!-- TABLA -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nro. Exp.</th>
+                        <th>Juzgado</th>
+                        <th>Estado</th>
+                        <th>Inicio</th>
+                        <th class="text-end" style="width: 150px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaExpedientesBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL EXPEDIENTE -->
+    <div class="modal fade" id="modalExpediente" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 id="modalExpedienteLabel" class="modal-title">Datos del Expediente</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="formExpediente">
+                        <input type="hidden" id="expedienteId" name="id">
+
+                        <div class="row">
+                            <!-- COLUMNA IZQUIERDA -->
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Nro. Expediente</label>
+                                    <input type="text" class="form-control" id="nroExpediente" name="nroExpediente" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Tipo de Expediente</label>
+                                    <select class="form-select" id="tipoExpediente" name="tipoExpediente">
+                                        <option value="Judicial">Judicial</option>
+                                        <option value="Extrajudicial">Extrajudicial</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Juzgado Interviniente</label>
+                                    <select class="form-select" id="juzgadoSelect" name="juzgado" required>
+                                        <option value="">Cargando...</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Tipo de Juicio</label>
+                                    <input type="text" class="form-control" id="tipoJuicio" name="tipoJuicio">
+                                </div>
+                            </div>
+
+                            <!-- COLUMNA DERECHA -->
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Abogado a Cargo</label>
+                                    <input type="text" class="form-control" id="aCargoDe" name="aCargoDe">
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <label class="form-label">Fecha Inicio</label>
+                                        <input type="date" class="form-control" id="fInicio" name="fInicio">
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <label class="form-label">Estado</label>
+                                        <select class="form-select" id="estado" name="estado">
+                                            <option value="Activo">Activo</option>
+                                            <option value="Finalizado">Finalizado</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Fecha Fin</label>
+                                    <input type="date" class="form-control" id="fFin" name="fFin">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button class="btn btn-primary">Guardar</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARTES -->
+    <div class="modal fade" id="modalPartes" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-users me-2"></i> Partes del Expediente: <span id="lblNroExpediente"></span></h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- FORM VINCULAR CLIENTE -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Vincular Nuevo Cliente</h6>
+
+                            <form id="formAgregarParte" class="row g-2 align-items-end">
+                                <input type="hidden" id="idExpedienteVinculo" name="idExpediente">
+
+                                <div class="col-md-6">
+                                    <label class="form-label small">Cliente</label>
+                                    <select class="form-select form-select-sm" id="selectClienteParte" name="idCliente" required>
+                                        <option value="">Cargando clientes...</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label small">Rol (Ej: Demandante)</label>
+                                    <input type="text" class="form-control form-control-sm" name="demandante" required>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <button class="btn btn-success btn-sm w-100">
+                                        <i class="fas fa-link"></i> Vincular
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TABLA PARTES -->
+                    <h6 class="border-bottom pb-2">Partes Vinculadas</h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Rol</th>
+                                    <th>DNI</th>
+                                    <th class="text-center">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaPartesBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../controladores/auth-guard.js"></script>
+    <script src="../controladores/gestion-expedientes.js" type="module"></script>
+
+</body>
+</html>

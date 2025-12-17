@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Juzgados - Estudio MyC</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fuente -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+
+    <!-- Estilos globales (estilos.css) -->
+    <link rel="stylesheet" href="../estilos.css">
+
+    <style>
+        :root {
+            --primario: #4074af;
+            --primario-hover: #2d6399;
+            --fondo1: #c1cbda9a;
+            --fondo2: #265891;
+            --blanco: #ffffff;
+            --texto: #1a1a1a;
+            --sombra: rgba(0, 0, 0, 0.20);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--fondo1), var(--fondo2));
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255, 255, 255, 0.25) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .nav-link.active {
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        /* PANEL */
+        .container-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 22px var(--sombra);
+        }
+
+        h1 {
+            font-weight: 700;
+            color: var(--texto);
+        }
+
+        /* BOTÓN PRINCIPAL */
+        #btnNuevoJuzgado {
+            background: var(--primario);
+            border: none;
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        #btnNuevoJuzgado:hover {
+            background: var(--primario-hover);
+        }
+
+        /* TABLA */
+        table {
+            background: rgba(255, 255, 255, 0.60);
+            backdrop-filter: blur(10px);
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+
+        thead {
+            background: var(--primario) !important;
+            color: white;
+        }
+
+        tbody tr:hover {
+            background: rgba(64, 116, 175, 0.18) !important;
+        }
+
+        /* BOTONES TABLA */
+        .btn-op {
+            padding: 6px 10px;
+            font-weight: 600;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .btn-editar {
+            border: 2px solid var(--primario);
+            color: var(--primario);
+        }
+
+        .btn-editar:hover {
+            background: var(--primario);
+            color: white;
+        }
+
+        .btn-eliminar {
+            border: 2px solid #d9534f;
+            background: #d9534f;
+            /* Fondo rojo */
+            color: white;
+            /* Texto blanco */
+        }
+
+        .btn-eliminar:hover {
+            background: #e04444;
+            /* Rojo más oscuro */
+            color: white;
+            /* Texto blanco */
+        }
+
+
+        /* MODAL */
+        .modal-content {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            box-shadow: 0 12px 28px var(--sombra);
+        }
+
+        .modal-header {
+            background: var(--primario);
+            color: white;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+        .modal-footer .btn-primary {
+            background: var(--primario);
+            border-radius: 10px;
+            border: none;
+        }
+
+        .modal-footer .btn-primary:hover {
+            background: var(--primario-hover);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html">Estudio MyC</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-3">
+                    <li class="nav-item"><a class="nav-link" href="clientes.html">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="expedientes.html">Expedientes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="juzgados.html">Juzgados</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PANEL -->
+    <div class="container container-panel">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Gestión de Juzgados</h1>
+            <button id="btnNuevoJuzgado">
+                <i class="fas fa-plus me-1"></i> Nuevo Juzgado
+            </button>
+        </div>
+
+        <!-- TABLA -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nro. Juzgado</th>
+                        <th>Nombre</th>
+                        <th>Juez de Trámite</th>
+                        <th>Secretario</th>
+                        <th>Teléfono</th>
+                        <th class="text-end" style="width:150px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaJuzgadosBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="modalJuzgado" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 id="modalJuzgadoLabel" class="modal-title">Datos del Juzgado</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="formJuzgado">
+                        <input type="hidden" id="juzgadoId" name="id">
+
+                        <div class="mb-3">
+                            <label class="form-label">Nro. Juzgado</label>
+                            <input type="text" class="form-control" id="nroJuzgado" name="nroJuzgado" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombreJuzgado" name="nombreJuzgado" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Juez de Trámite</label>
+                            <input type="text" class="form-control" id="juezTram" name="juezTram">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Secretario</label>
+                            <input type="text" class="form-control" id="secretario" name="secretario">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" class="form-control" id="telefono" name="telefono">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../controladores/auth-guard.js"></script>
+    <script src="../controladores/gestion-juzgados.js" type="module"></script>
+
+</body>
+
+</html>
